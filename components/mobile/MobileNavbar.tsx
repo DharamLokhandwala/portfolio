@@ -1,6 +1,7 @@
 "use client"
 import Link from "next/link"
 import { useTheme } from "@/context/ThemeContext"
+import MobileNavLogo from "@/components/mobile/MobileNavLogo"
 
 const NAV_ITEMS = [
   { label: "work", sectionId: "mobile-work-section" },
@@ -56,18 +57,7 @@ export default function MobileNavbar() {
           "background 0.8s cubic-bezier(0.16,1,0.3,1), border-color 0.8s cubic-bezier(0.16,1,0.3,1)",
       }}
     >
-      <span
-        style={{
-          fontFamily: "Clash Grotesk",
-          fontWeight: 500,
-          fontSize: 16,
-          color,
-          letterSpacing: "-0.4px",
-          transition: COLOR_TRANSITION,
-        }}
-      >
-        dharam
-      </span>
+      <MobileNavLogo />
 
       <div style={{ display: "flex", gap: 20, alignItems: "center" }}>
         {NAV_ITEMS.map((item) => {

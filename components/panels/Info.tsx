@@ -18,7 +18,8 @@ const QUICK_LINKS: { label: string; href: string }[] = [
   { label: "Email", href: "mailto:dharam@duck.com" },
   { label: "Playground", href: "/play" },
   { label: "0->1 platform", href: "/floop" },
-  
+  { label: "AI automation", href: "/salesforce-automation" },
+  { label: "Voice AI", href: "/voiceai" },
 ]
 
 const TIMELINE_ROWS = [

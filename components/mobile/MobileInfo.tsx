@@ -14,34 +14,51 @@ const QUICK_LINKS: { label: string; href: string }[] = [
   { label: "Email", href: "mailto:dharam@duck.com" },
   { label: "Playground", href: "/play" },
   { label: "0->1 platform", href: "/floop" },
+  { label: "AI automation", href: "/salesforce-automation" },
+  { label: "Voice AI", href: "/voiceai" },
 ]
 
 export default function MobileInfo() {
-  const { setTheme } = useTheme()
+  const { theme, setTheme } = useTheme()
+  const isDark = theme === "dark"
   const sectionRef = useRef<HTMLDivElement>(null)
   const headingRefs = useRef<(HTMLSpanElement | null)[]>([])
   const contentRef = useRef<HTMLDivElement>(null)
 
-  // Switch theme based on how much of the section is visible
+  // Match desktop: stay light on Work; switch to dark once Info enters from below and its top
+  // crosses the line 30% up from the bottom of the viewport (70% from top).
   useEffect(() => {
     const el = sectionRef.current
     if (!el) return
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.intersectionRatio >= 0.25) {
-            setTheme("dark")
-          } else if (entry.intersectionRatio < 0.08) {
-            setTheme("light")
-          }
-        })
-      },
-      { threshold: [0, 0.08, 0.25] }
-    )
+    const updateThemeFromInfoPosition = () => {
+      const vh = window.innerHeight
+      const crossLineFromTop = vh * (1 - 0.3) // 30% from bottom
+      const { top: t, bottom: b } = el.getBoundingClientRect()
 
-    observer.observe(el)
-    return () => observer.disconnect()
+      const shouldBeDark = b > 0 && t <= crossLineFromTop
+      const shouldBeLight = t > crossLineFromTop || b <= 0
+
+      if (shouldBeDark) setTheme("dark")
+      else if (shouldBeLight) setTheme("light")
+    }
+
+    updateThemeFromInfoPosition()
+    window.addEventListener("scroll", updateThemeFromInfoPosition, { passive: true })
+    window.addEventListener("resize", updateThemeFromInfoPosition)
+    const vv = window.visualViewport
+    if (vv) {
+      vv.addEventListener("scroll", updateThemeFromInfoPosition)
+      vv.addEventListener("resize", updateThemeFromInfoPosition)
+    }
+    return () => {
+      window.removeEventListener("scroll", updateThemeFromInfoPosition)
+      window.removeEventListener("resize", updateThemeFromInfoPosition)
+      if (vv) {
+        vv.removeEventListener("scroll", updateThemeFromInfoPosition)
+        vv.removeEventListener("resize", updateThemeFromInfoPosition)
+      }
+    }
   }, [setTheme])
 
   // Scroll-triggered entrance animations
@@ -91,18 +108,22 @@ export default function MobileInfo() {
     return () => ctx.revert()
   }, [])
 
+  const BG_TRANSITION = "background 0.8s cubic-bezier(0.16, 1, 0.3, 1)"
+  const COLOR_TRANSITION = "color 0.8s cubic-bezier(0.16, 1, 0.3, 1)"
+
   return (
     <div
       ref={sectionRef}
       id="mobile-info-section"
       style={{
-        background: "#202020",
+        background: isDark ? "#202020" : "var(--light-bg)",
         minHeight: "100svh",
-        padding: "64px 20px 72px",
+        padding: "72px 24px 96px",
         display: "flex",
         flexDirection: "column",
-        gap: 48,
+        gap: 100,
         boxSizing: "border-box",
+        transition: BG_TRANSITION,
       }}
     >
       {/* Heading */}
@@ -124,9 +145,10 @@ export default function MobileInfo() {
               style={{
                 fontFamily: "Sentient",
                 fontWeight: 400,
-                fontSize: "clamp(40px, 11vw, 72px)",
-                color: "#f4f4f4",
+                fontSize: "clamp(56px, 11vw, 72px)",
+                color: isDark ? "#f4f4f4" : "var(--lm-heading)",
                 display: "block",
+                transition: COLOR_TRANSITION,
               }}
             >
               {line}
@@ -137,11 +159,12 @@ export default function MobileInfo() {
           style={{
             fontFamily: "General Sans",
             fontWeight: 500,
-            fontSize: 13,
+            fontSize: 18,
             lineHeight: 1.5,
-            color: "#666",
-            margin: "18px 0 0",
+            color: isDark ? "#666" : "var(--lm-heading2)",
+            margin: "28px 0 0",
             letterSpacing: 0,
+            transition: COLOR_TRANSITION,
           }}
         >
           Hand-mind combination paired with self-reflection enhances craft
@@ -151,14 +174,21 @@ export default function MobileInfo() {
       {/* Bio content */}
       <div
         ref={contentRef}
-        style={{ display: "flex", flexDirection: "column", gap: 32 }}
+        style={{ display: "flex", flexDirection: "column", gap: 48 }}
       >
-        {/* Headshot + intro */}
-        <div style={{ display: "flex", alignItems: "flex-start", gap: 16 }}>
+        {/* Headshot + intro (stacked) */}
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "flex-start",
+            gap: 20,
+          }}
+        >
           <div
             style={{
-              width: 72,
-              height: 72,
+              width: 150,
+              height: 150,
               borderRadius: "50%",
               overflow: "hidden",
               flexShrink: 0,
@@ -175,10 +205,11 @@ export default function MobileInfo() {
             style={{
               fontFamily: "General Sans",
               fontWeight: 500,
-              fontSize: 15,
+              fontSize: 24,
               lineHeight: 1.4,
-              color: "#d9d9d9",
+              color: isDark ? "#d9d9d9" : "var(--lm-casestudy-body)",
               margin: 0,
+              transition: COLOR_TRANSITION,
             }}
           >
             Dharam is the kind of designer who ends up rewriting the copy,
@@ -187,15 +218,16 @@ export default function MobileInfo() {
         </div>
 
         {/* Bio paragraphs */}
-        <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: 28 }}>
           <p
             style={{
               fontFamily: "General Sans",
               fontWeight: 400,
-              fontSize: 15,
+              fontSize: 18,
               lineHeight: 1.55,
-              color: "#fff",
+              color: isDark ? "#fff" : "var(--lm-casestudy-body)",
               margin: 0,
+              transition: COLOR_TRANSITION,
             }}
           >
             Currently works for IU Innovates (IU&apos;s YC) as a Product
@@ -205,10 +237,11 @@ export default function MobileInfo() {
             style={{
               fontFamily: "General Sans",
               fontWeight: 400,
-              fontSize: 15,
+              fontSize: 18,
               lineHeight: 1.55,
-              color: "#888",
+              color: isDark ? "#888" : "var(--lm-casestudy-body-light)",
               margin: 0,
+              transition: COLOR_TRANSITION,
             }}
           >
             Previously a Founding Designer at an XR startup, wearing multiple
@@ -218,10 +251,11 @@ export default function MobileInfo() {
             style={{
               fontFamily: "General Sans",
               fontWeight: 400,
-              fontSize: 15,
+              fontSize: 18,
               lineHeight: 1.55,
-              color: "#888",
+              color: isDark ? "#888" : "var(--lm-casestudy-body-light)",
               margin: 0,
+              transition: COLOR_TRANSITION,
             }}
           >
             Also worked for the design team of Indiana University. Redesigned 4
@@ -231,18 +265,26 @@ export default function MobileInfo() {
         </div>
 
         {/* Divider */}
-        <div style={{ height: 1, background: "rgba(255,255,255,0.08)" }} />
+        <div
+          style={{
+            height: 1,
+            background: isDark ? "rgba(255,255,255,0.08)" : "rgba(0,0,0,0.08)",
+            margin: "12px 0",
+            transition: "background 0.8s cubic-bezier(0.16, 1, 0.3, 1)",
+          }}
+        />
 
         {/* Tools note + quick links */}
-        <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
           <p
             style={{
               fontFamily: "General Sans",
               fontWeight: 500,
-              fontSize: 12,
-              lineHeight: 1.6,
-              color: "#555",
+              fontSize: 14,
+              lineHeight: 1.5,
+              color: isDark ? "#555" : "var(--lm-caption-heading)",
               margin: 0,
+              transition: COLOR_TRANSITION,
             }}
           >
             Portfolio designed in Figma, Implemented in Cursor + Antigravity,
@@ -254,8 +296,9 @@ export default function MobileInfo() {
               fontFamily: "General Sans",
               fontWeight: 500,
               fontSize: 12,
-              color: "#555",
+              color: isDark ? "#555" : "var(--lm-caption-heading)",
               margin: 0,
+              transition: COLOR_TRANSITION,
             }}
           >
             Quick links:
@@ -267,7 +310,7 @@ export default function MobileInfo() {
               padding: 0,
               display: "flex",
               flexDirection: "column",
-              gap: 12,
+              gap: 18,
             }}
           >
             {QUICK_LINKS.map(({ label, href }) => {
@@ -277,8 +320,9 @@ export default function MobileInfo() {
                 fontFamily: "General Sans",
                 fontWeight: 400,
                 fontSize: 15,
-                color: "#888",
+                color: isDark ? "#888" : "var(--lm-navbar-content)",
                 textDecoration: "none",
+                transition: COLOR_TRANSITION,
               } as const
 
               if (isInternal) {

@@ -8,6 +8,9 @@ import { useTheme } from "@/context/ThemeContext"
 
 gsap.registerPlugin(ScrollTrigger)
 
+/** Vertical space between major blocks on mobile case study */
+const MOBILE_CS_SECTION_GAP = 100
+
 // ── Data types ────────────────────────────────────────────────────────────
 
 export interface MediaItem {
@@ -154,8 +157,14 @@ export default function MobileCaseStudy({ data, contentReady }: Props) {
       </nav>
 
       {/* ── Scrollable content ── */}
-      <div style={{ paddingTop: 52 }}>
-
+      <div
+        style={{
+          paddingTop: 52,
+          display: "flex",
+          flexDirection: "column",
+          gap: MOBILE_CS_SECTION_GAP,
+        }}
+      >
         {/* Hero: title + cover image */}
         <div className="m-cs-section" style={{ padding: "36px 20px 0" }}>
           <h1
@@ -186,7 +195,7 @@ export default function MobileCaseStudy({ data, contentReady }: Props) {
         </div>
 
         {/* Overview */}
-        <div className="m-cs-section" style={{ padding: "40px 20px 0" }}>
+        <div className="m-cs-section" style={{ padding: "0 20px" }}>
           <h3 style={LABEL_STYLE}>OVERVIEW</h3>
           <p style={BODY}>{data.overview}</p>
         </div>
@@ -194,7 +203,7 @@ export default function MobileCaseStudy({ data, contentReady }: Props) {
         {/* Role + Tools */}
         <div
           className="m-cs-section"
-          style={{ display: "flex", gap: 24, padding: "32px 20px 0" }}
+          style={{ display: "flex", gap: 24, padding: "0 20px" }}
         >
           <div style={{ flex: 1 }}>
             <h3 style={LABEL_STYLE}>ROLE</h3>
@@ -208,7 +217,7 @@ export default function MobileCaseStudy({ data, contentReady }: Props) {
 
         {/* Text sections (process, pivots, etc.) */}
         {data.textSections.map((section, si) => (
-          <div key={si} className="m-cs-section" style={{ padding: "40px 20px 0" }}>
+          <div key={si} className="m-cs-section" style={{ padding: "0 20px" }}>
             <h2
               style={{
                 fontFamily: "Sentient",
@@ -236,7 +245,12 @@ export default function MobileCaseStudy({ data, contentReady }: Props) {
         {/* Media */}
         <div
           className="m-cs-section"
-          style={{ padding: "40px 20px 0", display: "flex", flexDirection: "column", gap: 20 }}
+          style={{
+            padding: "0 20px",
+            display: "flex",
+            flexDirection: "column",
+            gap: 48,
+          }}
         >
           {data.media.map((item, i) => (
             <div key={i}>
@@ -286,7 +300,7 @@ export default function MobileCaseStudy({ data, contentReady }: Props) {
         </div>
 
         {/* Impact */}
-        <div className="m-cs-section" style={{ padding: "40px 20px 0" }}>
+        <div className="m-cs-section" style={{ padding: "0 20px" }}>
           <h2
             style={{
               fontFamily: "General Sans",
@@ -304,7 +318,7 @@ export default function MobileCaseStudy({ data, contentReady }: Props) {
         </div>
 
         {/* Takeaway */}
-        <div className="m-cs-section" style={{ padding: "40px 20px 80px" }}>
+        <div className="m-cs-section" style={{ padding: "0 20px 80px" }}>
           <h3 style={LABEL_STYLE}>TAKEAWAY / LEARNING</h3>
           <h2
             style={{
