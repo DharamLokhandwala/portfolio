@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 
+import AnalyticsConsent from "@/components/AnalyticsConsent";
 import { ThemeProvider } from "@/context/ThemeContext";
 import ThemeRoot from "@/components/ThemeRoot";
 
@@ -61,6 +62,7 @@ export default function RootLayout({
       </head>
       <body suppressHydrationWarning>
         <ThemeProvider>
+          <AnalyticsConsent />
           <ThemeRoot>
             {children}
           </ThemeRoot>
