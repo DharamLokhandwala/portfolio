@@ -7,14 +7,14 @@ import { useIsMobile } from "@/hooks/useIsMobile"
 const COLOR = "#7a7a7a"
 
 /**
- * Fixed top-center "GO BACK" on all routes except the home page.
+ * Fixed top-right "GO BACK" on non-home routes (not on `/construction`, which uses an in-page link).
  * Positioned to align with {@link Navbar} (top offset).
  * Hidden on mobile — each mobile page renders its own back button.
  */
 export default function GoBack() {
   const pathname = usePathname()
   const isMobile = useIsMobile()
-  if (pathname === "/" || isMobile) return null
+  if (pathname === "/" || pathname === "/construction" || isMobile) return null
 
   return (
     <Link

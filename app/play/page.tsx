@@ -25,19 +25,19 @@ type PlayCategoryId = "experiments" | "taste"
 
 /** Experiments tab — horizontal row of cards */
 const EXPERIMENT_CARDS: PlayCardSpec[] = [
-  { bg: "#e2e2e2", w: 860, h: 500, title: "Depth Study", src: "/play/floop-website.webm" },
-  { bg: "#e2e2e2", w: 500, h: 500, title: "Depth Study", src: "/play/website-hover.webm" },
-  { bg: "#e2e2e2", w: 860, h: 500, title: "Depth Study", src: "/play/comment-mode.webm" },
-  { bg: "#e2e2e2", w: 860, h: 500, title: "Depth Study", src: "/play/element-selector.webm" },
-  { bg: "#e2e2e2", w: 860, h: 500, title: "Depth Study", src: "/play/whatismytaste.webm" },
+  { bg: "#e2e2e2", w: 860, h: 500, title: "Landing page to sign up for waitlist", src: "/play/floop-website.webm" },
+  { bg: "#e2e2e2", w: 500, h: 500, title: "An alternative to cards with images", src: "/play/website-hover.webm" },
+  { bg: "#e2e2e2", w: 860, h: 500, title: "Small interactions, big difference", src: "/play/comment-mode.webm" },
+  { bg: "#e2e2e2", w: 860, h: 500, title: "Visual acknowledgement of element selection", src: "/play/element-selector.webm" },
+  { bg: "#e2e2e2", w: 860, h: 500, title: "A tool to find your taste", src: "/play/whatismytaste.webm" },
 ]
 
 /** Taste tab — separate list (add `src` for images/videos under public/play/) */
 const TASTE_CARDS: PlayCardSpec[] = [
-  { bg: "#e8e4de", w: 300, h: 450, title: "Taste — card 1", src: "/play/taste/ob4.webp" },
-  { bg: "#d4c8b8", w: 400, h: 420, title: "Taste — card 2", src: "/play/taste/gosu.webp" },
-  { bg: "#d4c8b8", w: 360, h: 420, title: "Taste — card 2", src: "/play/taste/metric.webp" },
-  { bg: "#d4c8b8", w: 360, h: 420, title: "Taste — card 2", src: "/play/taste/cabinet.webp" },
+  { bg: "#e8e4de", w: 300, h: 450, title: "OB4 by Teenage Engineering", src: "/play/taste/ob4.webp" },
+  { bg: "#d4c8b8", w: 400, h: 420, title: "Gosu Teapot by Kihara", src: "/play/taste/gosu.webp" },
+  { bg: "#d4c8b8", w: 360, h: 420, title: "Metric by Brew Watches", src: "/play/taste/metric.webp" },
+  { bg: "#d4c8b8", w: 360, h: 420, title: "Facet Cabinet by Stefan Scholten for HAY", src: "/play/taste/cabinet.webp" },
 ]
 
 const PLAY_GALLERIES: Record<PlayCategoryId, PlayCardSpec[]> = {

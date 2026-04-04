@@ -53,6 +53,7 @@ const PROJECTS: Project[] = [
     height: 268,
     bg: "#e1e1e1",
     imgSrc: "/saladspace-thumb.png",
+    href: "/construction",
   },
   {
     id: 4,
@@ -74,6 +75,7 @@ const PROJECTS: Project[] = [
     height: 310,
     // TODO: expires in 7 days — replace with local asset
     imgSrc: "/floop-brand-thumb.svg",
+    href: "/construction",
   },
 ]
 

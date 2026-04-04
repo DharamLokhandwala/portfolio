@@ -15,29 +15,36 @@ export default function MobileHero({ revealAfterLoader = false }: MobileHeroProp
     if (!container) return
 
     const ctx = gsap.context(() => {
-      const tl = gsap.timeline({ defaults: { ease: "power3.out" } })
+      const tl = gsap.timeline({
+        defaults: { ease: "power2.out" },
+      })
       tl.fromTo(
         ".m-hero-word",
-        { opacity: 0, y: 36 },
-        { opacity: 1, y: 0, duration: 0.65, stagger: 0.1 }
+        { opacity: 0, y: 28 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.52,
+          stagger: { each: 0.075, ease: "power1.out" },
+        }
       )
       tl.fromTo(
         ".m-hero-img",
-        { opacity: 0, y: 20 },
-        { opacity: 1, y: 0, duration: 0.6 },
-        "-=0.25"
+        { opacity: 0, y: 16 },
+        { opacity: 1, y: 0, duration: 0.5 },
+        "-=0.06"
       )
       tl.fromTo(
         ".m-hero-bio",
-        { opacity: 0, y: 20 },
-        { opacity: 1, y: 0, duration: 0.55 },
-        "-=0.15"
+        { opacity: 0, y: 14 },
+        { opacity: 1, y: 0, duration: 0.48 },
+        "-=0.04"
       )
       tl.fromTo(
         ".m-hero-tagline",
-        { opacity: 0, y: 16 },
-        { opacity: 1, y: 0, duration: 0.5 },
-        "-=0.1"
+        { opacity: 0, y: 12 },
+        { opacity: 1, y: 0, duration: 0.45 },
+        "-=0.04"
       )
     }, container)
 

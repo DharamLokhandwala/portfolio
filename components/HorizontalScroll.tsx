@@ -32,6 +32,22 @@ export default function HorizontalScroll({ children }: HorizontalScrollProps) {
   const activeSectionRef = useRef<"work" | "info" | "play">("work")
   const isDarkBgRef = useRef(false)
 
+  // iPad / tablet: fixed-position pinning often breaks native scroll; GSAP normalizer fixes touch → scroll linkage.
+  useEffect(() => {
+    if (typeof window === "undefined") return
+    const needsTouchScrollFix =
+      ScrollTrigger.isTouch > 0 ||
+      window.matchMedia("(pointer: coarse)").matches ||
+      navigator.maxTouchPoints > 0
+
+    if (!needsTouchScrollFix) return
+
+    ScrollTrigger.normalizeScroll(true)
+    return () => {
+      ScrollTrigger.normalizeScroll(false)
+    }
+  }, [])
+
   // Map trackpad structural horizontal gesture swipes securely into strictly linear vertical scrolls 
   // This explicitly empowers GSAP to process them gracefully alongside natural vertical maneuvers
   useEffect(() => {
@@ -46,6 +62,64 @@ export default function HorizontalScroll({ children }: HorizontalScrollProps) {
     return () => window.removeEventListener("wheel", handleWheel)
   }, [])
 
+  // Tablets: no wheel events for finger drags — map horizontal pans to the same vertical scroll driver as above.
+  useEffect(() => {
+    const root = pinContainerRef.current
+    if (!root) return
+
+    type PanMode = "undecided" | "h" | "v"
+    let mode: PanMode = "undecided"
+    let startX = 0
+    let startY = 0
+    let lastX = 0
+
+    const reset = () => {
+      mode = "undecided"
+    }
+
+    const onTouchStart = (e: TouchEvent) => {
+      if (e.touches.length !== 1) return
+      reset()
+      const t = e.touches[0]
+      startX = lastX = t.clientX
+      startY = t.clientY
+    }
+
+    const onTouchMove = (e: TouchEvent) => {
+      if (e.touches.length !== 1) return
+      const t = e.touches[0]
+      const x = t.clientX
+      const y = t.clientY
+      const totalDx = x - startX
+      const totalDy = y - startY
+
+      if (mode === "undecided" && (Math.abs(totalDx) > 14 || Math.abs(totalDy) > 14)) {
+        mode = Math.abs(totalDx) > Math.abs(totalDy) ? "h" : "v"
+      }
+
+      if (mode === "h") {
+        e.preventDefault()
+        const dx = x - lastX
+        lastX = x
+        window.scrollBy({ top: -dx })
+      } else {
+        lastX = x
+      }
+    }
+
+    root.addEventListener("touchstart", onTouchStart, { passive: true })
+    root.addEventListener("touchmove", onTouchMove, { passive: false })
+    root.addEventListener("touchend", reset)
+    root.addEventListener("touchcancel", reset)
+
+    return () => {
+      root.removeEventListener("touchstart", onTouchStart)
+      root.removeEventListener("touchmove", onTouchMove)
+      root.removeEventListener("touchend", reset)
+      root.removeEventListener("touchcancel", reset)
+    }
+  }, [])
+
   useLayoutEffect(() => {
     const track = trackRef.current
     if (!track) return
@@ -57,6 +131,8 @@ export default function HorizontalScroll({ children }: HorizontalScrollProps) {
         scrollTrigger: {
           trigger: ".pin-container",
           pin: true,
+          pinType: ScrollTrigger.isTouch ? "transform" : "fixed",
+          anticipatePin: ScrollTrigger.isTouch ? 1 : 0,
           scrub: 1,
           end: () => "+=" + track.scrollWidth,
           invalidateOnRefresh: true,
@@ -149,7 +225,15 @@ export default function HorizontalScroll({ children }: HorizontalScrollProps) {
       />
 
       {/* Horizontal scroll container */}
-      <div ref={pinContainerRef} className="pin-container" style={{ height: "100vh", overflow: "hidden" }}>
+      <div
+        ref={pinContainerRef}
+        className="pin-container"
+        style={{
+          height: "100vh",
+          overflow: "hidden",
+          touchAction: "pan-y pinch-zoom",
+        }}
+      >
         <div
           className="track"
           ref={trackRef}

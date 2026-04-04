@@ -12,9 +12,21 @@ export interface LoaderProps {
   onComplete: () => void
   /** String typed by the typewriter (supports newlines). Defaults to the home line. */
   text?: string
+  /** Full-viewport loader background (hex or CSS color). */
+  backgroundColor?: string
+  /** Typewriter + cursor color. */
+  textColor?: string
 }
 
-export default function Loader({ onComplete, text = DEFAULT_TEXT }: LoaderProps) {
+const LANDING_BG = "#101010"
+const LANDING_TEXT = "#fff"
+
+export default function Loader({
+  onComplete,
+  text = DEFAULT_TEXT,
+  backgroundColor = LANDING_BG,
+  textColor = LANDING_TEXT,
+}: LoaderProps) {
   const loaderRef = useRef<HTMLDivElement>(null)
   const typedRef = useRef<HTMLSpanElement>(null)
   const cursorRef = useRef<HTMLSpanElement>(null)
@@ -100,7 +112,7 @@ export default function Loader({ onComplete, text = DEFAULT_TEXT }: LoaderProps)
         zIndex: 9999,
         width: "100vw",
         height: "100vh",
-        background: "#202020",
+        background: backgroundColor,
         overflow: "hidden",
         pointerEvents: "auto",
       }}
@@ -115,7 +127,7 @@ export default function Loader({ onComplete, text = DEFAULT_TEXT }: LoaderProps)
           fontFamily: "Sentient, serif",
           fontSize: "clamp(22px, 2.8vw, 44px)",
           fontWeight: 400,
-          color: "#f9f9f9",
+          color: textColor,
           letterSpacing: -1,
           lineHeight: 1.25,
           pointerEvents: "none",

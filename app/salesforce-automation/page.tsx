@@ -13,7 +13,10 @@ import { useIsMobile } from "@/hooks/useIsMobile"
 gsap.registerPlugin(ScrollTrigger)
 
 const LOADER_TEXT =
-  "Automation admins spends hours of time to rediagram a flowchart and that sucks"
+  "Automation admins spends hours of time to rediagram a flowchart and that SUCKS"
+
+const LOADER_BG = "#E5F1F7"
+const LOADER_TEXT_COLOR = "#0092CB"
 
 // ── Mobile content data ───────────────────────────────────────────────────
 
@@ -95,7 +98,14 @@ export default function SalesforceAutomationCaseStudy() {
 
   return (
     <>
-      {!contentReady && <Loader text={LOADER_TEXT} onComplete={handleLoaderComplete} />}
+      {!contentReady && (
+        <Loader
+          text={LOADER_TEXT}
+          backgroundColor={LOADER_BG}
+          textColor={LOADER_TEXT_COLOR}
+          onComplete={handleLoaderComplete}
+        />
+      )}
       <div
         style={{
           opacity: contentReady ? 1 : 0,

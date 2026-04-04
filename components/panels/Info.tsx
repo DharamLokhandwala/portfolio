@@ -221,7 +221,7 @@ export default function Info() {
             maxWidth: 300,
           }}
         >
-          {"Hand-mind combination paired\nwith self-reflection enhances craft"}
+          {"Hand-mind combination paired\nwith self-reflection enhances my craft every single day."}
         </p>
       </div>
 

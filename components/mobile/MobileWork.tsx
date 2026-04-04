@@ -30,6 +30,7 @@ const PROJECTS: Project[] = [
     id: 3,
     title: "Building a CPG brand from scratch",
     imgSrc: "/saladspace-thumb.png",
+    href: "/construction",
   },
   {
     id: 4,
@@ -41,6 +42,7 @@ const PROJECTS: Project[] = [
     id: 5,
     title: "Building a software brand from scratch",
     imgSrc: "/floop-brand-thumb.svg",
+    href: "/construction",
   },
 ]
 

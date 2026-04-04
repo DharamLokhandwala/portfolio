@@ -20,26 +20,33 @@ export default function Hero({ revealAfterLoader = false }: HeroProps) {
     // `from()` animates TO the element's current computed state. After `set({ opacity: 0 })`,
     // that "end" state was still 0 — so the tween had nowhere to go. `fromTo` fixes that.
     const ctx = gsap.context(() => {
-      const tl = gsap.timeline({ defaults: { ease: "power3.out" } })
+      const tl = gsap.timeline({
+        defaults: { ease: "power2.out" },
+      })
 
       tl.fromTo(
         ".hero-word",
-        { opacity: 0, y: 48 },
-        { opacity: 1, y: 0, duration: 0.75, stagger: 0.12 }
+        { opacity: 0, y: 36 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.58,
+          stagger: { each: 0.085, ease: "power1.out" },
+        }
       )
 
       tl.fromTo(
         ".hero-bio-secondary",
-        { opacity: 0, y: 28 },
-        { opacity: 1, y: 0, duration: 0.65 },
-        "+=0.18"
+        { opacity: 0, y: 20 },
+        { opacity: 1, y: 0, duration: 0.52 },
+        "+=0.1"
       )
 
       tl.fromTo(
         ".hero-right",
-        { opacity: 0, y: 32 },
-        { opacity: 1, y: 0, duration: 0.72 },
-        "+=0.18"
+        { opacity: 0, y: 24 },
+        { opacity: 1, y: 0, duration: 0.55 },
+        "+=0.1"
       )
     }, container)
 

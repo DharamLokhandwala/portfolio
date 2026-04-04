@@ -13,7 +13,10 @@ import { useIsMobile } from "@/hooks/useIsMobile"
 gsap.registerPlugin(ScrollTrigger)
 
 const LOADER_TEXT =
-  '"The X which is near Y and besides Z on top of A needs to be changed" Sucks'
+  "Explaining context is 60% of the time spent on feedback and that SUCKS"
+
+const LOADER_BG = "#D3DBF2"
+const LOADER_TEXT_COLOR = "#070862"
 
 // ── Mobile content data ───────────────────────────────────────────────────
 
@@ -84,7 +87,14 @@ export default function FloopCaseStudy() {
 
   return (
     <>
-      {!contentReady && <Loader text={LOADER_TEXT} onComplete={handleLoaderComplete} />}
+      {!contentReady && (
+        <Loader
+          text={LOADER_TEXT}
+          backgroundColor={LOADER_BG}
+          textColor={LOADER_TEXT_COLOR}
+          onComplete={handleLoaderComplete}
+        />
+      )}
       <div
         style={{
           opacity: contentReady ? 1 : 0,
