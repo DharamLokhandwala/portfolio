@@ -26,9 +26,9 @@ const fadeUp = {
  * Three slots: top-left, top-right, bottom-left (balanced around center copy).
  */
 const CONSTRUCTION_PIECES: Array<{ src: string; title: string }> = [
-  { src: "/construction/The-Eight-Cyril.webp", title: "The eight — Cyril" },
-  { src: "/construction/Hokusai.webp", title: "Hokusai" },
-  { src: "/construction/Camille-Corot.webp", title: "Camille Corot" },
+  { src: "/construction/The-Eight-Cyril.webp", title: "The eight by Cyril E Power" },
+  { src: "/construction/Hokusai.webp", title: "Hietsu no sakai tsuribashi by Hokusai" },
+  { src: "/construction/Camille-Corot.webp", title: "A Village Street in Dardagny by Camille Corot" },
 ]
 
 const FRAME_FALLBACK_BG = "#D9D9D9"
