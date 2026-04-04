@@ -1,26 +1,118 @@
+@import url('https://api.fontshare.com/v2/css?f[]=clash-grotesk@500&f[]=general-sans@400,500&f[]=sentient@400&display=swap');
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --light-bg: #f9f9f9;
+  --dark-bg: #202020;
+  --lm-heading: #202020;
+  --lm-heading2: #585858;
+  --dm-heading: #f4f4f4;
+  --dm-heading2: #d9d9d9;
+  --dm-sub: #777777;
+  --lm-navbar-content: #7a7a7a;
+  --lm-casestudy-body-light: #636363;
+  --lm-casestudy-body: #454545;
+  --lm-caption-heading: #9c9c9c;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* cursor: none — uncomment when custom cursor component is added
+* {
+  cursor: none;
 }
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+*/
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: transparent;
+  /* border: 16px solid #202020; */
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+#theme-root {
+  --bg: #f9f9f9;
+  --text-primary: #202020;
+  --text-secondary: #585858;
+  --text-muted: #7a7a7a;
+  transition: background 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+#theme-root.dark {
+  --bg: #202020;
+  --text-primary: #f4f4f4;
+  --text-secondary: #d9d9d9;
+  --text-muted: #777777;
+}
+
+/* ── Navbar ─────────────────────────────────────── */
+.nav-label {
+  display: inline-block;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+/* Non-active label in collapsed mode: hidden by default, reveals on hover */
+.nav-label-collapsible {
+  max-width: 0;
+  opacity: 0;
+  transition: max-width 0.3s ease, opacity 0.25s ease;
+}
+
+.nav-item:hover .nav-label-collapsible,
+nav:hover .nav-label-collapsible {
+  max-width: 80px;
+  opacity: 1;
+}
+
+/* ── Info graphic ────────────────────────────────── */
+.info-graphic-shape {
+  cursor: pointer;
+  transition: border-color 0.25s ease, opacity 0.25s ease;
+}
+
+.info-graphic-shape:hover {
+  border-color: #aaa !important;
+  opacity: 0.9;
+}
+
+/* ── Project cards ───────────────────────────────── */
+.project-card-image {
+  transition: transform 0.4s ease;
+}
+
+.project-card:hover .project-card-image {
+  transform: scale(1.03);
+}
+
+.project-card-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.04);
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+
+.project-card:hover .project-card-overlay {
+  opacity: 1;
+}
+
+/* ── Play page cards (caption below media, no hover) ─────────────────── */
+.play-card-caption {
+  font-family: "General Sans", sans-serif;
+  font-weight: 500;
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  line-height: 1.4;
+  color: var(--lm-heading2);
+  margin: 0;
+  max-width: 100%;
+}
+
+/* Fixed top-center back link (non-home routes) */
+.go-back-link {
+  transition: opacity 0.2s ease;
+}
+
+.go-back-link:hover {
+  opacity: 0.75;
 }
