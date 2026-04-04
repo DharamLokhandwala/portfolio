@@ -63,7 +63,7 @@ export default function Home() {
         {isMobile ? (
           <MobilePage loaded={loaded} />
         ) : (
-          <HorizontalScroll>
+          <HorizontalScroll loaded={loaded}>
             <Hero revealAfterLoader={loaded} />
             <Work />
             <Info />

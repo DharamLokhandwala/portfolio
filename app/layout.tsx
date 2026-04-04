@@ -44,6 +44,9 @@ export const metadata: Metadata = {
   },
 };
 
+const FONTSHARE_STYLESHEET =
+  "https://api.fontshare.com/v2/css?f[]=clash-grotesk@500&f[]=general-sans@400,500&f[]=sentient@400&display=swap";
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -51,6 +54,11 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
+      <head>
+        <link rel="preconnect" href="https://api.fontshare.com" crossOrigin="anonymous" />
+        <link rel="preconnect" href="https://cdn.fontshare.com" crossOrigin="anonymous" />
+        <link rel="stylesheet" href={FONTSHARE_STYLESHEET} />
+      </head>
       <body suppressHydrationWarning>
         <ThemeProvider>
           <ThemeRoot>

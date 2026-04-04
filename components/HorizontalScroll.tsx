@@ -13,11 +13,32 @@ gsap.registerPlugin(ScrollTrigger)
 // Exported so child panels can pass it to GSAP's containerAnimation
 export let mainScrollTrigger: gsap.core.Tween | null = null
 
-interface HorizontalScrollProps {
-  children: React.ReactNode
+/** Must match the fixed `width` of the Work panel in `components/panels/Work.tsx`. */
+const DESKTOP_WORK_PANEL_WIDTH = 1750
+
+function scrollDesktopToSection(
+  track: HTMLDivElement,
+  st: ScrollTrigger,
+  section: "work" | "info",
+  behavior: ScrollBehavior = "smooth",
+) {
+  const vw = window.innerWidth
+  const scrollable = Math.max(0, track.scrollWidth - vw)
+  if (scrollable <= 0) return
+  const targetViewportLeft =
+    section === "work" ? vw : vw + DESKTOP_WORK_PANEL_WIDTH
+  const progress = Math.min(1, Math.max(0, targetViewportLeft / scrollable))
+  const y = st.start + progress * (st.end - st.start)
+  window.scrollTo({ top: y, behavior })
 }
 
-export default function HorizontalScroll({ children }: HorizontalScrollProps) {
+interface HorizontalScrollProps {
+  children: React.ReactNode
+  /** False while intro loader runs — avoids scrolling before ScrollTrigger is ready. */
+  loaded?: boolean
+}
+
+export default function HorizontalScroll({ children, loaded = true }: HorizontalScrollProps) {
   const router = useRouter()
   const { theme, setTheme } = useTheme()
   const themeRef = useRef<'light' | 'dark'>('light')
@@ -31,6 +52,8 @@ export default function HorizontalScroll({ children }: HorizontalScrollProps) {
   const [activeSection, setActiveSection] = useState<"work" | "info" | "play">("work")
   const activeSectionRef = useRef<"work" | "info" | "play">("work")
   const isDarkBgRef = useRef(false)
+  const loadedRef = useRef(loaded)
+  loadedRef.current = loaded
 
   // iPad / tablet: fixed-position pinning often breaks native scroll; GSAP normalizer fixes touch → scroll linkage.
   useEffect(() => {
@@ -154,8 +177,8 @@ export default function HorizontalScroll({ children }: HorizontalScrollProps) {
               setCollapsed(shouldCollapse)
             }
 
-            // Active section: Info starts after Hero (100vw) + Work (1750px)
-            const infoPanelLeft = window.innerWidth + 1750 // UPDATE THIS if Work panel width changes
+            // Active section: Info starts after Hero (100vw) + Work panel
+            const infoPanelLeft = window.innerWidth + DESKTOP_WORK_PANEL_WIDTH
             
             const nextSection: "work" | "info" | "play" =
               viewportLeft >= infoPanelLeft ? "info" : "work"
@@ -197,6 +220,39 @@ export default function HorizontalScroll({ children }: HorizontalScrollProps) {
     }
   }, [progress])
 
+  // Same hash URLs as mobile (`/#mobile-work-section`, `/#mobile-info-section`) → horizontal scroll targets.
+  useEffect(() => {
+    const tryScrollFromHash = () => {
+      if (!loadedRef.current || window.location.pathname !== "/") return
+      const hash = window.location.hash.slice(1)
+      const section =
+        hash === "mobile-work-section"
+          ? ("work" as const)
+          : hash === "mobile-info-section"
+            ? ("info" as const)
+            : null
+      if (!section) return
+
+      let attempts = 0
+      const maxAttempts = 90
+      const tick = () => {
+        attempts++
+        const track = trackRef.current
+        const st = mainScrollTrigger?.scrollTrigger
+        if (track && st && track.scrollWidth > 0) {
+          scrollDesktopToSection(track, st, section, "smooth")
+          return
+        }
+        if (attempts < maxAttempts) requestAnimationFrame(tick)
+      }
+      requestAnimationFrame(tick)
+    }
+
+    tryScrollFromHash()
+    window.addEventListener("hashchange", tryScrollFromHash)
+    return () => window.removeEventListener("hashchange", tryScrollFromHash)
+  }, [loaded])
+
   return (
     <>
       {/* Single fixed navbar — persists across all panels */}
@@ -204,7 +260,14 @@ export default function HorizontalScroll({ children }: HorizontalScrollProps) {
         activeSection={activeSection}
         collapsed={collapsed}
         onItemClick={(section) => {
-          if (section === "play") router.push("/play")
+          if (section === "play") {
+            router.push("/play")
+            return
+          }
+          const track = trackRef.current
+          const st = mainScrollTrigger?.scrollTrigger
+          if (!track || !st) return
+          scrollDesktopToSection(track, st, section, "smooth")
         }}
       />
 

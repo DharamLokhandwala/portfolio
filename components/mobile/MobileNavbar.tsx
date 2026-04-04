@@ -1,15 +1,21 @@
 "use client"
 import Link from "next/link"
+import { usePathname } from "next/navigation"
 import { useTheme } from "@/context/ThemeContext"
 import MobileNavLogo from "@/components/mobile/MobileNavLogo"
 
 const NAV_ITEMS = [
-  { label: "work", sectionId: "mobile-work-section" },
-  { label: "info", sectionId: "mobile-info-section" },
-  { label: "play", href: "/play" },
+  { label: "work", sectionId: "mobile-work-section" as const },
+  { label: "info", sectionId: "mobile-info-section" as const },
+  { label: "play", href: "/play" as const },
 ] as const
 
+function scrollToSection(id: string) {
+  document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" })
+}
+
 export default function MobileNavbar() {
+  const pathname = usePathname()
   const { theme } = useTheme()
   const isDark = theme === "dark"
 
@@ -29,10 +35,6 @@ export default function MobileNavbar() {
     padding: 0,
     cursor: "pointer",
   } as const
-
-  const scrollTo = (id: string) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" })
-  }
 
   return (
     <nav
@@ -69,13 +71,20 @@ export default function MobileNavbar() {
             )
           }
           return (
-            <button
+            <Link
               key={item.label}
-              onClick={() => scrollTo(item.sectionId)}
+              href={`/#${item.sectionId}`}
+              scroll={false}
               style={labelStyle}
+              onClick={(e) => {
+                if (pathname === "/") {
+                  e.preventDefault()
+                  scrollToSection(item.sectionId)
+                }
+              }}
             >
               {item.label}
-            </button>
+            </Link>
           )
         })}
       </div>

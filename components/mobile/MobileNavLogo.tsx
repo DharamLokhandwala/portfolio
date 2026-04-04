@@ -2,7 +2,9 @@
 
 import Link from "next/link"
 
-/** Home link + logo from `public/favicon.svg` (CSS background — no text node). */
+const SIZE = 36
+
+/** Home link + logo from `public/favicon.svg` — `<img>` keeps SVG sharp on mobile (vs CSS background). */
 export default function MobileNavLogo() {
   return (
     <Link
@@ -10,14 +12,21 @@ export default function MobileNavLogo() {
       aria-label="Home"
       style={{
         display: "block",
-        width: 32,
-        height: 32,
         flexShrink: 0,
-        backgroundImage: "url(/favicon.svg)",
-        backgroundSize: "contain",
-        backgroundRepeat: "no-repeat",
-        backgroundPosition: "center",
+        lineHeight: 0,
+        isolation: "isolate",
+        transform: "translateZ(0)",
       }}
-    />
+    >
+      <img
+        src="/favicon.svg"
+        alt=""
+        width={SIZE}
+        height={SIZE}
+        decoding="async"
+        fetchPriority="high"
+        style={{ display: "block", width: SIZE, height: SIZE }}
+      />
+    </Link>
   )
 }

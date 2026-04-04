@@ -124,6 +124,7 @@ export default function MobileInfo() {
         gap: 100,
         boxSizing: "border-box",
         transition: BG_TRANSITION,
+        scrollMarginTop: 56,
       }}
     >
       {/* Heading */}

@@ -75,7 +75,11 @@ export default function MobileWork() {
   }, [])
 
   return (
-    <div ref={sectionRef} id="mobile-work-section" style={{ padding: "56px 20px 72px" }}>
+    <div
+      ref={sectionRef}
+      id="mobile-work-section"
+      style={{ padding: "56px 20px 72px", scrollMarginTop: 56 }}
+    >
       {/* Section label */}
       <p
         style={{
