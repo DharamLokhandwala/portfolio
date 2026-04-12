@@ -26,9 +26,9 @@ const PROJECTS: Project[] = [
     id: 1,
     title: "0→1 contextual feedback platform design",
     left: 36,
-    top: 80,
+    top: 100, // Slightly adjusted for better vh balance
     width: 350,
-    height: 500,
+    height: 480,
     bg: "#d9d9d9",
     imgSrc: "/floop-thumb.png",
     href: "/floop",
@@ -37,9 +37,9 @@ const PROJECTS: Project[] = [
     id: 2,
     title: "AI integration in Salesforce Automation",
     left: 450,
-    top: 55,
+    top: 80,
     width: 506,
-    height: 345,
+    height: 340,
     bg: "#e1e1e1",
     imgSrc: "/salesforce-thumb.png",
     href: "/salesforce-automation",
@@ -48,9 +48,9 @@ const PROJECTS: Project[] = [
     id: 3,
     title: "Building a CPG brand from scratch",
     left: 1010,
-    top: 95,
+    top: 120,
     width: 506,
-    height: 268,
+    height: 260,
     bg: "#e1e1e1",
     imgSrc: "/saladspace-thumb.png",
     href: "/construction",
@@ -59,9 +59,9 @@ const PROJECTS: Project[] = [
     id: 4,
     title: "Voice AI that improves patients' medication understanding",
     left: 450,
-    top: 490,
+    top: 520,
     width: 506,
-    height: 365,
+    height: 340,
     bg: "#e1e1e1",
     imgSrc: "/voiceai-thumb.png",
     href: "/voiceai",
@@ -70,15 +70,16 @@ const PROJECTS: Project[] = [
     id: 5,
     title: "Building a software brand from scratch",
     left: 1010,
-    top: 450,
+    top: 480,
     width: 506,
-    height: 310,
-    // TODO: expires in 7 days — replace with local asset
+    height: 300,
     imgSrc: "/floop-brand-thumb.svg",
     href: "/construction",
   },
 ]
 
+/** Converts a pixel value from the reference design (950px height) to vh units */
+const toVh = (px: number) => `${(px / 950) * 100}vh`
 
 export default function Work() {
   const maskRefs = useRef<(HTMLDivElement | null)[]>([])
@@ -90,17 +91,10 @@ export default function Work() {
     })
   }, [])
 
-  // useEffect: scroll-triggered animations.
-  // Runs after all useLayoutEffects (including HorizontalScroll's) so
-  // mainScrollTrigger is guaranteed to be populated.
-  // Uses gsap.fromTo with explicit start values — avoids GSAP reading
-  // browser-normalised computed styles which break clipPath interpolation.
-  // One timeline + one ScrollTrigger per card keeps things clean.
   useEffect(() => {
     if (!mainScrollTrigger) return
 
     const ctx = gsap.context(() => {
-      // Single ScrollTrigger on the first card — fires once and staggers all reveals
       const firstWrapper = document.querySelector(".project-card")
       if (!firstWrapper) return
 
@@ -142,10 +136,10 @@ export default function Work() {
         const cardStyle = {
           position: "absolute" as const,
           left: project.left,
-          top: project.top,
+          top: toVh(project.top),
           display: "flex",
           flexDirection: "column" as const,
-          gap: 20,
+          gap: "2vh", // Responsive gap
         }
         const cardInner = (
           <>
@@ -153,7 +147,7 @@ export default function Work() {
             <div
               style={{
                 width: project.width,
-                height: project.height,
+                height: toVh(project.height),
                 overflow: "hidden",
                 position: "relative",
               }}
@@ -175,7 +169,7 @@ export default function Work() {
               {/* Hover overlay */}
               <div className="project-card-overlay" />
 
-              {/* Reveal mask — GPU-composited scaleY reveal, replaces expensive clipPath */}
+              {/* Reveal mask — GPU-composited scaleY reveal */}
               <div
                 ref={(el) => {
                   maskRefs.current[i] = el
@@ -195,7 +189,7 @@ export default function Work() {
               style={{
                 fontFamily: "General Sans",
                 fontWeight: 500,
-                fontSize: 24,
+                fontSize: "clamp(16px, 2.5vh, 24px)", // Scale font with height
                 color: "#474747",
                 lineHeight: 1.3,
                 width: project.width,
