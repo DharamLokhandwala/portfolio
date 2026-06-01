@@ -24,7 +24,7 @@ interface Project {
 const PROJECTS: Project[] = [
   {
     id: 1,
-    title: "0→1 contextual feedback platform design",
+    title: "0→1 design of a B2C feedback tool",
     left: 36,
     top: 100, // Slightly adjusted for better vh balance
     width: 350,
@@ -35,7 +35,7 @@ const PROJECTS: Project[] = [
   },
   {
     id: 2,
-    title: "AI integration in Salesforce Automation",
+    title: "AI integration in Salesforce Automation tool",
     left: 450,
     top: 80,
     width: 506,
@@ -82,6 +82,7 @@ const PROJECTS: Project[] = [
 const toVh = (px: number) => `${(px / 950) * 100}vh`
 
 export default function Work() {
+  const panelRef = useRef<HTMLDivElement>(null)
   const maskRefs = useRef<(HTMLDivElement | null)[]>([])
 
   useLayoutEffect(() => {
@@ -122,14 +123,45 @@ export default function Work() {
     return () => ctx.revert()
   }, [])
 
+  // Fade-out the Work panel as the Info section sweeps in (background goes dark)
+  useEffect(() => {
+    if (!mainScrollTrigger) return
+    const panel = panelRef.current
+    if (!panel) return
+
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        panel,
+        { opacity: 1 },
+        {
+          opacity: 0,
+          ease: "none",
+          scrollTrigger: {
+            containerAnimation: mainScrollTrigger!,
+            trigger: panel,
+            // start fading when the right edge of Work is ~55% from right viewport edge
+            start: "right 80%",
+            // fully faded once the right edge exits the left viewport edge
+            end: "right left",
+            scrub: 1,
+          },
+        }
+      )
+    })
+
+    return () => ctx.revert()
+  }, [])
+
   return (
     <div
+      ref={panelRef}
       style={{
         width: 1750,
         height: "100vh",
         background: "transparent",
         position: "relative",
         flexShrink: 0,
+        willChange: "opacity",
       }}
     >
       {PROJECTS.map((project, i) => {
